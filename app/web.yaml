@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: registry.access.redhat.com/ubi9/httpd-24
+          image: image-registry.openshift-image-registry.svc:5000/terraform-demo/web:1
           ports:
             - containerPort: 8080
 ---
