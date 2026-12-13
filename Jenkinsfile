@@ -1,5 +1,6 @@
 pipeline {
   agent any
+  options { disableConcurrentBuilds() }
   environment {
     PATH = "${env.HOME}/.crc/bin/oc:/opt/homebrew/bin:${env.PATH}"
     KUBECONFIG = "${env.WORKSPACE}@tmp/kubeconfig"
