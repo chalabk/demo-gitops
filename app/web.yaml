@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: image-registry.openshift-image-registry.svc:5000/terraform-demo/web:1
+          image: image-registry.openshift-image-registry.svc:5000/terraform-demo/web:4
           ports:
             - containerPort: 8080
 ---
