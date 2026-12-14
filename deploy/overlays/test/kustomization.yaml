@@ -1,0 +1,5 @@
+resources:
+  - ../../base
+images:
+  - name: image-registry.openshift-image-registry.svc:5000/terraform-demo/web
+    newTag: "4"
