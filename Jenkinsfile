@@ -22,8 +22,8 @@ pipeline {
       steps {
         withCredentials([usernamePassword(credentialsId: 'github', usernameVariable: 'GH_USER', passwordVariable: 'GH_TOKEN')]) {
           sh '''
-            sed -i '' "s|image: .*|image: $IMAGE:$BUILD_NUMBER|" app/web.yaml
-            git -c user.name=Jenkins -c user.email=jenkins@localhost commit -m "Deploy build $BUILD_NUMBER" app/web.yaml
+            sed -i '' "s|newTag: .*|newTag: '$BUILD_NUMBER'|" deploy/overlays/dev/kustomization.yaml
+            git -c user.name=Jenkins -c user.email=jenkins@localhost commit -m "Deploy build $BUILD_NUMBER" deploy/overlays/dev/kustomization.yaml
             git -c credential.helper= -c credential.helper='!f() { echo username=$GH_USER; echo password=$GH_TOKEN; }; f' push origin HEAD:main
           '''
         }
